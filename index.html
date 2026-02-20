@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="kk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Planets Fact Site</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: #070724;
+        background-image: url("https://raw.githubusercontent.com/poudyalanil/planet-fact-site/main/public/assets/background-stars.svg");
+        color: white;
+        font-family: "League Spartan", sans-serif;
+        min-height: 100vh;
+      }
+
+      .site-header {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 0 40px;
+      }
+
+      .navigation {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 80px;
+      }
+
+      .brand-logo {
+        font-family: "Antonio", sans-serif;
+        letter-spacing: -1px;
+        text-transform: uppercase;
+      }
+
+      .nav-list {
+        display: flex;
+        list-style: none;
+        gap: 30px;
+        height: 100%;
+      }
+
+      .nav-item {
+        font-size: 11px;
+        font-weight: bold;
+        letter-spacing: 1px;
+        cursor: pointer;
+        opacity: 0.7;
+        display: flex;
+        align-items: center;
+        height: 100%;
+        border-top: 4px solid transparent;
+        transition: 0.3s;
+      }
+
+      .nav-item:hover {
+        opacity: 1;
+      }
+
+      /* Переименованные специфичные классы для планет */
+      .nav-item.item-mercury:hover {
+        border-top-color: #def4fc;
+      }
+      .nav-item.item-venus:hover {
+        border-top-color: #f7cc7f;
+      }
+      .nav-item.item-earth:hover,
+      .nav-item.active-tab {
+        border-top-color: #6d2ed5;
+        opacity: 1;
+      }
+      .nav-item.item-mars:hover {
+        border-top-color: #d14c32;
+      }
+      .nav-item.item-jupiter:hover {
+        border-top-color: #d83a34;
+      }
+      .nav-item.item-saturn:hover {
+        border-top-color: #cd5120;
+      }
+      .nav-item.item-uranus:hover {
+        border-top-color: #1ec2a4;
+      }
+      .nav-item.item-neptune:hover {
+        border-top-color: #2d68f0;
+      }
+
+      .main-wrapper {
+        max-width: 1100px;
+        margin: 80px auto;
+        padding: 0 20px;
+      }
+
+      .display-section {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 80px;
+      }
+
+      .visual-box {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+      }
+
+      .visual-box img {
+        width: 100%;
+        max-width: 450px;
+      }
+
+      .text-area {
+        max-width: 350px;
+      }
+
+      .text-area h1 {
+        font-family: "Antonio", sans-serif;
+        font-size: 80px;
+        margin-bottom: 25px;
+        text-transform: uppercase;
+      }
+
+      .text-area p {
+        line-height: 1.6;
+        opacity: 0.8;
+        margin-bottom: 20px;
+        font-size: 14px;
+      }
+
+      .info-source {
+        font-size: 14px;
+        opacity: 0.5;
+        margin-bottom: 40px;
+      }
+
+      .info-source span {
+        text-decoration: underline;
+        font-weight: bold;
+      }
+
+      .action-list {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .control-btn {
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: white;
+        padding: 15px 25px;
+        text-align: left;
+        font-weight: bold;
+        letter-spacing: 2px;
+        font-size: 12px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .control-btn span {
+        opacity: 0.5;
+        margin-right: 20px;
+      }
+
+      .control-btn:hover {
+        background-color: rgba(216, 216, 216, 0.2);
+      }
+
+      .control-btn.active-btn {
+        background-color: #6d2ed5;
+        border-color: #6d2ed5;
+      }
+
+      .data-grid {
+        display: flex;
+        gap: 30px;
+        justify-content: space-between;
+      }
+
+      .data-card {
+        flex: 1;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 20px 25px;
+      }
+
+      .data-card h6 {
+        font-size: 11px;
+        opacity: 0.5;
+        letter-spacing: 1px;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+      }
+
+      .data-card h2 {
+        font-family: "Antonio", sans-serif;
+        font-size: 40px;
+        text-transform: uppercase;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="navigation">
+        <h2 class="brand-logo">THE PLANETS</h2>
+        <ul class="nav-list">
+          <li class="nav-item item-mercury">MERCURY</li>
+          <li class="nav-item item-venus">VENUS</li>
+          <li class="nav-item item-earth active-tab">EARTH</li>
+          <li class="nav-item item-mars">MARS</li>
+          <li class="nav-item item-jupiter">JUPITER</li>
+          <li class="nav-item item-saturn">SATURN</li>
+          <li class="nav-item item-uranus">URANUS</li>
+          <li class="nav-item item-neptune">NEPTUNE</li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="main-wrapper">
+      <div class="display-section">
+        <div class="visual-box">
+          <img class="main-img" src="earth.png" alt="Earth" />
+        </div>
+
+        <div class="text-area">
+          <h1 class="planet-title">EARTH</h1>
+          <p class="planet-desc">
+            Third planet from the Sun and the only known planet to harbor life.
+            About 29.2% of Earth's surface is land with remaining 70.8% is
+            covered with water. Earth's distance from the Sun, physical
+            properties and geological history have allowed life to evolve and
+            thrive.
+          </p>
+          <div class="info-source">Source: <span>Wikipedia</span> 🔗</div>
+
+          <div class="action-list">
+            <button class="control-btn active-btn">
+              <span>01</span> OVERVIEW
+            </button>
+            <button class="control-btn">
+              <span>02</span> INTERNAL STRUCTURE
+            </button>
+            <button class="control-btn"><span>03</span> SURFACE GEOLOGY</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="data-grid">
+        <div class="data-card">
+          <h6>ROTATION TIME</h6>
+          <h2 class="val-rotation">0.99 DAYS</h2>
+        </div>
+        <div class="data-card">
+          <h6>REVOLUTION TIME</h6>
+          <h2 class="val-revolution">365.26 DAYS</h2>
+        </div>
+        <div class="data-card">
+          <h6>RADIUS</h6>
+          <h2 class="val-radius">6,371 KM</h2>
+        </div>
+        <div class="data-card">
+          <h6>AVERAGE TEMP.</h6>
+          <h2 class="val-temp">16°C</h2>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      const planetTitle = document.querySelector(".planet-title");
+      const planetDesc = document.querySelector(".planet-desc");
+      const valRotation = document.querySelector(".val-rotation");
+      const valRevolution = document.querySelector(".val-revolution");
+      const valRadius = document.querySelector(".val-radius");
+      const valTemp = document.querySelector(".val-temp");
+      const mainImg = document.querySelector(".main-img");
+      const navItems = document.querySelectorAll(".nav-item");
+
+      navItems.forEach((item, i) => {
+        item.addEventListener("click", async function () {
+          try {
+            const URL = `./data.json`;
+            const response = await fetch(URL);
+            const data = await response.json();
+            const planetData = data.planets[i];
+
+            planetTitle.innerHTML = planetData.name;
+            planetDesc.innerHTML = planetData.description;
+            valRotation.innerHTML = planetData.orbital_period;
+            valTemp.innerHTML = planetData.average_temperature;
+            valRevolution.innerHTML = planetData.ds;
+            valRadius.innerHTML = planetData.km;
+            mainImg.src = planetData.image_url;
+          } catch (error) {
+            console.error("Error:", error);
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
